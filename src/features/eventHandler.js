@@ -1,5 +1,5 @@
 import { goToNextStep, goToPreviousStep } from "./navigateForm.js"
-import { selectColor, renderSizeGroups } from "./selectColor.js"	
+import { selectColor, renderSizeGroups, selectedColor } from "./selectColor.js"	
 
 import getStepValidity from "./validateStep.js"
 import state from "../state.js"
@@ -76,6 +76,17 @@ const handleEvents = () => {
 
 			config.onChange()
 		}
+	})
+
+	state.getForm().addEventListener("input", (event) => {
+		const { parent, group, size } = event.target.dataset
+
+		if(!group) return 
+
+		const color = state.colors.find((color) => color.getName() === parent)
+		const sizeGroup = color.getMembers().find((g) => g.getName() === group)
+
+		sizeGroup.setQuantity(size, Number(event.target.value) || 0)
 	})
 
 	// auto render list state

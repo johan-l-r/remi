@@ -2,8 +2,14 @@ import Group from "./Group.js";
 import state from "../state.js"
 
 class SizeGroup extends Group {
-	constructor(name) {
+	#quantities
+	#parentName
+
+	constructor(parentName, name) {
 		super(name)
+
+		this.#quantities = {}
+		this.#parentName = parentName
 	}
 	
 	#createTable = () => {
@@ -22,6 +28,9 @@ class SizeGroup extends Group {
 		)
 	}
 
+	setQuantity = (sizeName, value) => this.#quantities[sizeName] = value 
+	getQuantity = (sizeName) 				=> this.#quantities[sizeName] ?? 0
+
 	#fillTable = () => {
 		state.sizes.forEach((size) => {
 			state.getGroupsContainer().lastElementChild
@@ -29,7 +38,15 @@ class SizeGroup extends Group {
 				"beforeend",
 				`
 					<span class="text-center text-uppercase">${size.getName()}</span>
-					<input type="text" inputmode="numeric" pattern="[0-9]*" value="0">
+					<input 
+						type="text" 
+						inputmode="numeric" 
+						pattern="[0-9]*" 
+						value="${this.getQuantity(size.getName())}"
+						data-parent="${this.#parentName}"
+						data-group="${this._name}"
+						data-size="${size.getName()}"
+					>
 				`
 			)
 		})		
