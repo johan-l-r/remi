@@ -74,6 +74,12 @@ const handleEvents = () => {
 				config.emptyMessage
 			)
 
+			state.colors.forEach((color) => {
+				color.getMembers().forEach((group) => {
+					group.removeQuantity(delButton.dataset.name)
+				})
+			})
+
 			config.onChange()
 		}
 	})

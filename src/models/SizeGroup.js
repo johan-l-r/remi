@@ -28,9 +28,6 @@ class SizeGroup extends Group {
 		)
 	}
 
-	setQuantity = (sizeName, value) => this.#quantities[sizeName] = value 
-	getQuantity = (sizeName) 				=> this.#quantities[sizeName] ?? 0
-
 	#fillTable = () => {
 		state.sizes.forEach((size) => {
 			state.getGroupsContainer().lastElementChild
@@ -56,6 +53,10 @@ class SizeGroup extends Group {
 		this.#createTable()
 		this.#fillTable()
 	}
+
+	setQuantity = (sizeName, value) => this.#quantities[sizeName] = value
+	getQuantity = (sizeName) 				=> this.#quantities[sizeName] ?? 0
+	removeQuantity = (sizeName) 		=> delete this.#quantities[sizeName]
 }
 
 export default SizeGroup
