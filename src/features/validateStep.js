@@ -18,7 +18,7 @@ const validateStep = () => {
 			isValid: () => {
 				return state.colors.every((color) =>
 					color.getMembers().some((group) =>
-						Object.values(group.getQuantities()).some((qty) => qty > 0)
+						Object.values(group.getQuantities()).some((qty) => qty > 0) && state.sizes.length > 0
 					)
 				)
 			}
