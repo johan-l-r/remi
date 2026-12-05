@@ -74,6 +74,7 @@ const handleEvents = () => {
 				config.emptyMessage
 			)
 
+			// delete size from quantities object for all size groups
 			state.colors.forEach((color) => {
 				color.getMembers().forEach((group) => {
 					group.removeQuantity(delButton.dataset.name)

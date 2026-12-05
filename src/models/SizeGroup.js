@@ -54,9 +54,12 @@ class SizeGroup extends Group {
 		this.#fillTable()
 	}
 
-	setQuantity = (sizeName, value) => this.#quantities[sizeName] = value
-	getQuantity = (sizeName) 				=> this.#quantities[sizeName] ?? 0
 	removeQuantity = (sizeName) 		=> delete this.#quantities[sizeName]
+
+	setQuantity = (sizeName, value) => this.#quantities[sizeName] = value
+
+	getQuantity = (sizeName) 				=> this.#quantities[sizeName] ?? 0
+	getQuantities = () 							=> this.#quantities
 }
 
 export default SizeGroup

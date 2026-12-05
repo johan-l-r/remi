@@ -14,8 +14,14 @@ const validateStep = () => {
 			}
 		}, 
 		{
-			// for debugging 
-			isValid: () => true
+			// each color must have at least one quantity above zero
+			isValid: () => {
+				return state.colors.every((color) =>
+					color.getMembers().some((group) =>
+						Object.values(group.getQuantities()).some((qty) => qty > 0)
+					)
+				)
+			}
 		}
 	]	
 

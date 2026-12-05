@@ -6,11 +6,11 @@ class Color extends Group {
 		super(name)
 
 		this._members = [
-			new SizeGroup("primeras"), 
-			new SizeGroup("segundas"), 
-			new SizeGroup("set de tallas"), 
-			new SizeGroup("muertos"), 
-			new SizeGroup("cobros"), 
+			new SizeGroup(this._name, "primeras"), 
+			new SizeGroup(this._name, "segundas"), 
+			new SizeGroup(this._name, "set de tallas"), 
+			new SizeGroup(this._name, "muertos"), 
+			new SizeGroup(this._name, "cobros"), 
 		]
 	}
 
