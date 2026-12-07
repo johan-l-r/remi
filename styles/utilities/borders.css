@@ -1,0 +1,5 @@
+@import url("../variables.css");
+
+.border { border-width: 1px; }
+.border-b-dashed { border-bottom-style: dashed; }
+.border-light-gray { border-color: var(--ink); }

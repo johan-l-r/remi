@@ -1,0 +1,7 @@
+@import url("../variables.css");
+
+.card {
+	background-color: var(--surface);
+	padding: var(--sm-spacing);
+	border-radius: 10px;
+}

@@ -2,9 +2,13 @@
 @import url("./variables.css"); 
 
 @import url("./utilities/layout.css");
+@import url("./utilities/borders.css");
 
 @import url("./components/collapsed.css");
 @import url("./components/input.css");
+@import url("./components/card.css");
+@import url("./components/tab.css");
+@import url("./components/table.css");
 @import url("./components/button.css");
 @import url("./components/list.css");
 @import url("./components/tag.css");
