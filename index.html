@@ -20,6 +20,7 @@
 								placeholder="Nombre del cliente" 
 								id="client"
 								required
+								data-target="client"
 							>
 						</div>
 
@@ -30,13 +31,19 @@
 								placeholder="Ej. Camisa manga larga" 
 								id="batch-name"
 								required
+								data-target="name"
 							>
 						</div>
 					</div>
 
 					<div class="field">
 						<label for="reference">Referencia *</label>
-						<input type="text" id="reference" required>
+						<input 
+							type="text" 
+							id="reference" 
+							required
+							data-target="reference"
+						>
 					</div>
 
 					<div class="field">
@@ -58,9 +65,7 @@
 				</div>
 			</fieldset>
 
-			<fieldset class="step" data-step-index="1">
-				<h2>Cantidades</h2>
-
+			<fieldset class="step" data-step-index="1"> <h2>Cantidades</h2>
 				<div class="step__field card">
 					<label for="sizes">Tallas *</label>
 					<input 
@@ -102,15 +107,15 @@
 
 					<div class="flex justify-between border-light-gray border border-b-dashed">
 						<p>Cliente</p>
-						<p>future data</p>
+						<p class="font-bold" data-output="client"></p>
 					</div>
 					<div class="flex justify-between border-light-gray border border-b-dashed">
 						<p>Nombre del lote</p>
-						<p>future data</p>
+						<p class="font-bold" data-output="name"></p>
 					</div>
 					<div class="flex justify-between border-light-gray border border-b-dashed">
 						<p>Referencia</p>
-						<p>future data</p>
+						<p class="font-bold" data-output="reference"></p>
 					</div>
 				</div>
 

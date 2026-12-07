@@ -1,6 +1,10 @@
 import Size from "./models/Size.js"
 
 const state = {
+	client: "",
+	Name: "", 
+	reference: "", 
+
 	colors: [], 
 	sizes: [
 		new Size("xs"), 

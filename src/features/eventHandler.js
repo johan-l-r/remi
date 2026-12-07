@@ -1,5 +1,5 @@
 import { goToNextStep, goToPreviousStep } from "./navigateForm.js"
-import { selectColor, renderSizeGroups, selectedColor } from "./selectColor.js"	
+import { selectColor, renderSizeGroups } from "./selectColor.js"	
 
 import getStepValidity from "./validateStep.js"
 import state from "../state.js"
@@ -86,6 +86,13 @@ const handleEvents = () => {
 	})
 
 	state.getForm().addEventListener("input", (event) => {
+		let target = event.target.dataset.target
+
+		if(!target) return 
+
+		state.getForm().querySelector(`[data-output="${target}"]`).innerHTML = event.target.value
+		state[target] = event.target.value
+
 		const { parent, group, size } = event.target.dataset
 
 		if(!group) return 
