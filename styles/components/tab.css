@@ -11,6 +11,7 @@
 .tab {
 	background-color: var(--surface);
 	text-align: center;
+	text-transform: capitalize;
 	padding: var(--xs-spacing) var(--sm-spacing);
 	border-radius: 5px;
 	cursor: pointer;

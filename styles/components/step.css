@@ -10,7 +10,7 @@
 .step--active {
 	display: block;
 }
-.step__fields {
+.step__field {
 	display: flex;
 	flex-direction: column;
 	gap: var(--xs-spacing);
