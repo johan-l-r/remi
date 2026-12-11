@@ -86,21 +86,21 @@ const handleEvents = () => {
 	})
 
 	state.getForm().addEventListener("input", (event) => {
-		let target = event.target.dataset.target
-
-		if(!target) return 
-
-		state.getForm().querySelector(`[data-output="${target}"]`).innerHTML = event.target.value
-		state[target] = event.target.value
-
 		const { parent, group, size } = event.target.dataset
 
-		if(!group) return 
+		let target = event.target.dataset.target
 
-		const color = state.colors.find((color) => color.getName() === parent)
-		const sizeGroup = color.getMembers().find((g) => g.getName() === group)
+		if(group) {
+			const color = state.colors.find((color) => color.getName() === parent)
+			const sizeGroup = color.getMembers().find((g) => g.getName() === group)
 
-		sizeGroup.setQuantity(size, Number(event.target.value) || 0)
+			sizeGroup.setQuantity(size, Number(event.target.value) || 0)
+		}
+
+		if(target) {
+			state.getForm().querySelector(`[data-output="${target}"]`).innerHTML = event.target.value
+			state[target] = event.target.value
+		}
 	})
 
 	// auto render list state

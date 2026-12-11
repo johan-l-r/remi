@@ -1,3 +1,4 @@
+import state from "../state.js"
 import Group from "./Group.js"
 import SizeGroup from "./SizeGroup.js"		
 
@@ -14,7 +15,7 @@ class Color extends Group {
 		]
 	}
 
-	render = () => {
+	renderTag = () => {
 		return `
 			<li class="tag">
 				<p class="tag__label">${this._name}</p>
@@ -37,6 +38,43 @@ class Color extends Group {
 				</button>
 			</li>
 		`
+	}
+
+	renderButton = () => {
+		return `
+			<label class="tab" data-value="${this._name}">
+				${this._name}
+				<input type="radio" name="selected-color">
+			</label>
+		`
+	}
+
+	renderTable = (rows) => {
+		const container = state.getForm().querySelector(".review-groups")
+		const labels = [ "Grupo" ]
+
+		state.sizes.forEach((s) => labels.push(s.getName()))
+
+		labels.push("Total")
+
+		const table = document.createElement("div")
+		table.classList.add("table", "card")
+
+		container.appendChild(table)
+		
+		for(let r = 0; r < rows + 1; r++) {
+			for(let c = 0; c < state.sizes.length + 2; c++) {
+				const cell = document.createElement("div")	
+				cell.classList.add("table__cell")
+
+				if(r === 0) {
+					cell.classList.add("table__cell--header")
+					cell.textContent = labels[c]
+				}
+				
+				table.appendChild(cell)
+			}
+		}
 	}
 }
 

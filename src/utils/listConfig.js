@@ -18,6 +18,8 @@ const listConfig = {
 					"beforeend", 
 					color.renderButton()
 				)	
+
+				color.renderTable(3)
 			})
 
 			state.getGroupsContainer().innerHTML = ""
