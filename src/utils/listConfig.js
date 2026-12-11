@@ -16,14 +16,11 @@ const listConfig = {
 			state.colors.forEach((color) => {
 				state.getColorSelect().insertAdjacentHTML(
 					"beforeend", 
-					`
-						<label class="tab" data-value="${color.getName()}">
-							${color.getName()}
-							<input type="radio" name="selected-color">
-						</label>
-					`
+					color.renderButton()
 				)	
 			})
+
+			state.getGroupsContainer().innerHTML = ""
 		}
 	},   
 	sizes: {
