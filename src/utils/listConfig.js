@@ -12,6 +12,7 @@ const listConfig = {
 
 		onChange: () => {
 			state.getColorSelect().innerHTML = ""
+			state.getForm().querySelector(".review-groups").innerHTML = ""
 
 			state.colors.forEach((color) => {
 				state.getColorSelect().insertAdjacentHTML(
@@ -32,7 +33,12 @@ const listConfig = {
 		emptyMessage: "No has agregado tallas.", 
 
 		onChange: () => {
+			state.getForm().querySelector(".review-groups").innerHTML = ""
 			renderSizeGroups()
+
+			state.colors.forEach((color) => {
+				color.renderTable(2)
+			})
 		}
 	}
 }

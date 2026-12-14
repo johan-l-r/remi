@@ -10,7 +10,7 @@ const renderList = (targetSelector, list, meptyMessage) => {
 		list.forEach((item) => {
 			target.insertAdjacentHTML(
 				"beforeend", 
-				item.render()
+				item.renderTag()
 			)
 		});	
 	}

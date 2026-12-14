@@ -91,10 +91,20 @@ const handleEvents = () => {
 		let target = event.target.dataset.target
 
 		if(group) {
+			state.getForm().querySelector(".review-groups").innerHTML = ""
+
 			const color = state.colors.find((color) => color.getName() === parent)
 			const sizeGroup = color.getMembers().find((g) => g.getName() === group)
 
 			sizeGroup.setQuantity(size, Number(event.target.value) || 0)
+
+			state.colors.forEach((color) => {
+				color.setMembersToShow(color.getMembers().filter((group) => {
+					return Object.values(group.getQuantities()).some((qty) => qty > 0)
+				}))
+
+				color.renderTable()
+			})
 		}
 
 		if(target) {

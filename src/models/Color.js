@@ -3,6 +3,8 @@ import Group from "./Group.js"
 import SizeGroup from "./SizeGroup.js"		
 
 class Color extends Group {
+	#membersToShow
+
 	constructor(name) {
 		super(name)
 
@@ -13,6 +15,8 @@ class Color extends Group {
 			new SizeGroup(this._name, "muertos"), 
 			new SizeGroup(this._name, "cobros"), 
 		]
+
+		this.#membersToShow = []
 	}
 
 	renderTag = () => {
@@ -49,7 +53,7 @@ class Color extends Group {
 		`
 	}
 
-	renderTable = (rows) => {
+	renderTable = () => {
 		const container = state.getForm().querySelector(".review-groups")
 		const labels = [ "Grupo" ]
 
@@ -60,9 +64,12 @@ class Color extends Group {
 		const table = document.createElement("div")
 		table.classList.add("table", "card")
 
+		table.style.gridTemplateRows = `repeat(${this.#membersToShow.length + 1}, auto)`
+		table.style.gridTemplateColumns = `repeat(${state.sizes.length + 2}, auto)`
+		
 		container.appendChild(table)
 		
-		for(let r = 0; r < rows + 1; r++) {
+		for(let r = 0; r < this.#membersToShow.length + 1; r++) {
 			for(let c = 0; c < state.sizes.length + 2; c++) {
 				const cell = document.createElement("div")	
 				cell.classList.add("table__cell")
@@ -76,6 +83,9 @@ class Color extends Group {
 			}
 		}
 	}
+
+	getMembersToShow = () => this.#membersToShow
+	setMembersToShow = (value) => this.#membersToShow = [...value]
 }
 
 export default Color
