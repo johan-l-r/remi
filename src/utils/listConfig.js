@@ -7,33 +7,29 @@ const listConfig = {
 	colors: {
 		listName: state.colors, 
 		model: Color, 
-		targetSelector: "[data-list-name='colors']",
+		targetSelector: "[data-render-target='colors']",
 		emptyMessage: "No has agregado colores.", 
 
 		onChange: () => {
-			state.getColorSelect().innerHTML = ""
-			state.getForm().querySelector(".review-groups").innerHTML = ""
+			state.getForm().querySelector("[data-render-target='picker']").innerHTML = ""
+			state.getForm().querySelector("[data-render-target='group']").innerHTML = ""
 
 			state.colors.forEach((color) => {
-				state.getColorSelect().insertAdjacentHTML(
-					"beforeend", 
-					color.renderButton()
-				)	
+				color.renderButton()
 
 				color.renderTable(3)
 			})
-
-			state.getGroupsContainer().innerHTML = ""
 		}
 	},   
 	sizes: {
 		listName: state.sizes, 
 		model: Size, 
-		targetSelector: "[data-list-name='sizes']",
+		targetSelector: "[data-render-target='sizes']",
 		emptyMessage: "No has agregado tallas.", 
 
 		onChange: () => {
-			state.getForm().querySelector(".review-groups").innerHTML = ""
+			state.getForm().querySelector("[data-render-target='table']").innerHTML = ""
+
 			renderSizeGroups()
 
 			state.colors.forEach((color) => {

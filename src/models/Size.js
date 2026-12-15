@@ -5,9 +5,9 @@ class Size extends Group {
 		super(name)
 	}
 
-	render = () => {
+	renderTag = () => {
 		return `
-			<li class="tag">
+			<li class="tag tag--size">
 				<p class="tag__label">${this._name}</p>
 
 				<button 

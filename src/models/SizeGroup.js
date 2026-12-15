@@ -13,15 +13,15 @@ class SizeGroup extends Group {
 	}
 	
 	#createTable = () => {
-		state.getGroupsContainer().insertAdjacentHTML(
+		state.getForm().querySelector("[data-render-target='group']").insertAdjacentHTML(
 			"beforeend", 
 			`
-				<article class="table">
-					<div class="table__header">
+				<article class="key-value-card">
+					<div class="key-value-card__header">
 						<h3>${this._name}</h3>
 					</div>
 
-					<div class="table__content">
+					<div class="key-value-card__content">
 					</div>
 				</article>
 			`
@@ -30,11 +30,11 @@ class SizeGroup extends Group {
 
 	#fillTable = () => {
 		state.sizes.forEach((size) => {
-			state.getGroupsContainer().lastElementChild
-				.querySelector(".table__content").insertAdjacentHTML(
+			state.getForm().querySelector("[data-render-target='group']").lastElementChild
+				.querySelector(".key-value-card__content").insertAdjacentHTML(
 				"beforeend",
 				`
-					<span class="text-center text-uppercase">${size.getName()}</span>
+					<span class="text-center transform-uppercase">${size.getName()}</span>
 					<input 
 						type="text" 
 						inputmode="numeric" 

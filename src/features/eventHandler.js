@@ -91,7 +91,7 @@ const handleEvents = () => {
 		let target = event.target.dataset.target
 
 		if(group) {
-			state.getForm().querySelector(".review-groups").innerHTML = ""
+			state.getForm().querySelector("[data-render-target='table']").innerHTML = ""
 
 			const color = state.colors.find((color) => color.getName() === parent)
 			const sizeGroup = color.getMembers().find((g) => g.getName() === group)

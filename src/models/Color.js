@@ -45,16 +45,19 @@ class Color extends Group {
 	}
 
 	renderButton = () => {
-		return `
-			<label class="tab" data-value="${this._name}">
-				${this._name}
-				<input type="radio" name="selected-color">
-			</label>
-		`
+		state.getForm().querySelector("[data-render-target='picker']").insertAdjacentHTML(
+			"beforeend", 
+			`
+				<label class="tab" data-value="${this._name}">		
+					${this._name}                               			
+					<input type="radio" name="selected-color">  			
+				</label>                                      			
+			`
+		)
 	}
 
 	renderTable = () => {
-		const container = state.getForm().querySelector(".review-groups")
+		const container = state.getForm().querySelector("[data-render-target='table']")
 		const labels = [ "Grupo" ]
 
 		state.sizes.forEach((s) => labels.push(s.getName()))
@@ -66,19 +69,28 @@ class Color extends Group {
 
 		table.style.gridTemplateRows = `repeat(${this.#membersToShow.length + 1}, auto)`
 		table.style.gridTemplateColumns = `repeat(${state.sizes.length + 2}, auto)`
-		
+
 		container.appendChild(table)
-		
+
 		for(let r = 0; r < this.#membersToShow.length + 1; r++) {
 			for(let c = 0; c < state.sizes.length + 2; c++) {
 				const cell = document.createElement("div")	
 				cell.classList.add("table__cell")
 
+				cell.setAttribute("data-row", r + 1)
+				cell.setAttribute("data-col", c)
+
 				if(r === 0) {
 					cell.classList.add("table__cell--header")
 					cell.textContent = labels[c]
+				} else if(r > 0) {
+					cell.innerHTML = Object.values(this.#membersToShow[r - 1].getQuantities())
+
+					if(c === 0) {
+						cell.innerHTML = this.#membersToShow[r - 1].getName()
+					}
 				}
-				
+
 				table.appendChild(cell)
 			}
 		}
