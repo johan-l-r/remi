@@ -55,45 +55,51 @@ class Color extends Group {
 			`
 		)
 	}
-
 	renderTable = () => {
-		const container = state.getForm().querySelector("[data-render-target='table']")
-		const labels = [ "Grupo" ]
+		const groups = this._members.filter((group) => group.hasQuantities())
 
-		state.sizes.forEach((s) => labels.push(s.getName()))
+		if(groups.length === 0)
+			return
 
-		labels.push("Total")
+		const sizes = state.sizes
+		const quantity = (group, size) => group.getQuantity(size.getName())
 
-		const table = document.createElement("div")
-		table.classList.add("table", "card")
+		const headerCells = ["Grupo", ...sizes.map((size) => size.getName()), "Total"]
+			.map((label) => `<th scope="col" class="table__cell transform-uppercase">${label}</th>`)
+			.join("")
 
-		table.style.gridTemplateRows = `repeat(${this.#membersToShow.length + 1}, auto)`
-		table.style.gridTemplateColumns = `repeat(${state.sizes.length + 2}, auto)`
+		const rows = groups.map((group) => {
+			const cells = sizes.map((size) => `<td class="table__cell">${quantity(group, size)}</td>`).join("")
+			const rowTotal = sizes.reduce((sum, size) => sum + quantity(group, size), 0)
 
-		container.appendChild(table)
+			return `<tr><th scope="row" class="table__cell table__cell--header">${group.getName()}</th>${cells}<td class="table__cell">${rowTotal}</td></tr>`
+		}).join("")
 
-		for(let r = 0; r < this.#membersToShow.length + 1; r++) {
-			for(let c = 0; c < state.sizes.length + 2; c++) {
-				const cell = document.createElement("div")	
-				cell.classList.add("table__cell")
+		const sizeTotals = sizes.map((size) =>
+			groups.reduce((sum, group) => sum + quantity(group, size), 0)
+		)
+		const grandTotal = sizeTotals.reduce((sum, total) => sum + total, 0)
 
-				cell.setAttribute("data-row", r + 1)
-				cell.setAttribute("data-col", c)
+		const table = document.createElement("table")
+		table.classList.add("table")
+		table.dataset.parent = this._name
 
-				if(r === 0) {
-					cell.classList.add("table__cell--header")
-					cell.textContent = labels[c]
-				} else if(r > 0) {
-					cell.innerHTML = Object.values(this.#membersToShow[r - 1].getQuantities())
+		table.innerHTML = `
+			<thead><tr class="table__cell--header">${headerCells}</tr></thead>
+			<tbody>${rows}</tbody>
+			<tfoot>
+				<tr>
+					<th scope="row" class="table__cell table__cell--header">Total</th>
+					${sizeTotals.map((total) => `<td class="table__cell">${total}</td>`).join("")}
+					<td class="table__cell">${grandTotal}</td>
+				</tr>
+			</tfoot>
+		`
 
-					if(c === 0) {
-						cell.innerHTML = this.#membersToShow[r - 1].getName()
-					}
-				}
+		// textContent because the color name is typed by the user
+		table.createCaption().textContent = this._name
 
-				table.appendChild(cell)
-			}
-		}
+		state.getForm().querySelector("[data-render-target='table']").appendChild(table)
 	}
 
 	getMembersToShow = () => this.#membersToShow

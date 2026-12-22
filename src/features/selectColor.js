@@ -9,7 +9,7 @@ const selectColor = (targetValue) => {
 }
 
 const renderSizeGroups = () => {
-	state.getGroupsContainer().innerHTML = ""
+	state.getForm().querySelector("[data-render-target='group']").innerHTML = ""
 
 	selectedColor.getMembers().forEach((member) => {
 		member.render()	

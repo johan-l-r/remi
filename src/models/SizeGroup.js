@@ -54,6 +54,8 @@ class SizeGroup extends Group {
 		this.#fillTable()
 	}
 
+	hasQuantities = () => Object.values(this.#quantities).some((qty) => qty > 0)
+
 	removeQuantity = (sizeName) 		=> delete this.#quantities[sizeName]
 
 	setQuantity = (sizeName, value) => this.#quantities[sizeName] = value

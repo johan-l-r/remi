@@ -99,10 +99,6 @@ const handleEvents = () => {
 			sizeGroup.setQuantity(size, Number(event.target.value) || 0)
 
 			state.colors.forEach((color) => {
-				color.setMembersToShow(color.getMembers().filter((group) => {
-					return Object.values(group.getQuantities()).some((qty) => qty > 0)
-				}))
-
 				color.renderTable()
 			})
 		}

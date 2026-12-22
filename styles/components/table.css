@@ -1,0 +1,17 @@
+.table {
+	width: 100%;
+  border-collapse: collapse;
+}
+caption {
+	background-color: var(--main-action);
+	color: var(--surface);
+	text-transform: capitalize;
+	border: 1px solid black;
+}
+.table__cell--header {
+	background-color: #E0E0DE;
+}
+.table__cell {
+	border: 1px solid black;
+	text-align: center;
+}
