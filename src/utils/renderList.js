@@ -1,8 +1,8 @@
-const renderList = (targetSelector, list, meptyMessage) => {
+const renderList = (targetSelector, list, emptyMessage) => {
 	const target = document.querySelector(targetSelector)
 
 	if(list.length === 0) {
-		target.innerHTML = meptyMessage
+		target.innerHTML = emptyMessage 
 	} else {
 		// clear the list and re-render
 		target.innerHTML = ""
