@@ -1,6 +1,6 @@
 import state from "../state.js"
 
-let currentStepIndex = 0
+let currentStepIndex = state.getCurrentStepIndex()
 const steps = state.getForm().querySelectorAll(".step")
 
 export const goToNextStep = () => {
