@@ -44,13 +44,17 @@ class Color extends Group {
 		`
 	}
 
-	renderButton = () => {
-		state.getForm().querySelector("[data-render-target='picker']").insertAdjacentHTML(
+	renderPicker = () => {
+		state.getRenderTarget("picker").insertAdjacentHTML(
 			"beforeend", 
 			`
 				<label class="tab" data-value="${this._name}">		
 					${this._name}                               			
-					<input type="radio" name="selected-color">  			
+					<input 
+						type="radio" 
+						name="selected-color"
+						${this._name === state.selectedColorName? "checked" : ""}
+					>  			
 				</label>                                      			
 			`
 		)
@@ -81,7 +85,7 @@ class Color extends Group {
 		const grandTotal = sizeTotals.reduce((sum, total) => sum + total, 0)
 
 		const table = document.createElement("table")
-		table.classList.add("table")
+		table.classList.add("table", "card")
 		table.dataset.parent = this._name
 
 		table.innerHTML = `

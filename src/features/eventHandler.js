@@ -83,6 +83,11 @@ const handleEvents = () => {
 
 			config.onChange()
 		}
+
+		if(event.target.classList.contains("tab")) {
+			selectColor(event.target.dataset.value)
+			renderSizeGroups()
+		}
 	})
 
 	state.getForm().addEventListener("input", (event) => {

@@ -11,14 +11,10 @@ const listConfig = {
 		emptyMessage: "No has agregado colores.", 
 
 		onChange: () => {
-			state.getForm().querySelector("[data-render-target='picker']").innerHTML = ""
-			state.getForm().querySelector("[data-render-target='group']").innerHTML = ""
-
-			state.colors.forEach((color) => {
-				color.renderButton()
-
-				color.renderTable(3)
-			})
+			if(!state.getSelectedColor()) {
+				state.selectedColorName = null
+				state.getRenderTarget("group").innerHTML = ""
+			}
 		}
 	},   
 	sizes: {
