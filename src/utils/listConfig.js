@@ -1,7 +1,7 @@
 import Color from "../models/Color.js"
 import Size from "../models/Size.js"
-import state from "../state.js"
 import { renderSizeGroups } from "../features/selectColor.js"
+import state from "../state.js"
 
 const listConfig = {
 	colors: {
@@ -24,13 +24,7 @@ const listConfig = {
 		emptyMessage: "No has agregado tallas.", 
 
 		onChange: () => {
-			state.getForm().querySelector("[data-render-target='table']").innerHTML = ""
-
 			renderSizeGroups()
-
-			state.colors.forEach((color) => {
-				color.renderTable(2)
-			})
 		}
 	}
 }
