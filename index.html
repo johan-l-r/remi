@@ -9,7 +9,7 @@
 	<body>
 		<form action="">
 			<fieldset class="step step--active" data-step-index="0">
-				<h2 class="step__title">Información General</h2>
+				<legend class="step__title">Información General</legend>
 
 				<div class="step__field">
 					<div class="collapsed">
@@ -65,7 +65,9 @@
 				</div>
 			</fieldset>
 
-			<fieldset class="step" data-step-index="1"> <h2>Cantidades</h2>
+			<fieldset class="step" data-step-index="1"> 
+				<legend class="step__title">Cantidades</legend>
+
 				<div class="step__field card">
 					<label class="card__header" for="sizes">tallas *</label>
 					<input 
@@ -102,9 +104,9 @@
 			</fieldset>
 
 			<fieldset class="step" data-step-index="2">
-				<div class="step__field card">
-					<h2 class="card__header">Revisión</h2>
+				<legend class="step__title">Revisión</legend>
 
+				<div class="step__field card">
 					<div class="flex justify-between border-light-gray border border-b-dashed">
 						<p>Cliente</p>
 						<p class="font-bold" data-output="client"></p>
