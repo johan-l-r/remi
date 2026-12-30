@@ -1,9 +1,11 @@
 import Size from "./models/Size.js"
 
 const state = {
-	client: "",
-	Name: "", 
-	reference: "", 
+	batch: {
+		client: "",
+		name: "", 
+		reference: "", 
+	},
 
 	colors: [], 
 	sizes: [
@@ -16,7 +18,6 @@ const state = {
 
 	selectedColorName: "",	
 
-	getForm: () => document.querySelector("form"), 
 	getRenderTarget: (target) => document.querySelector(`[data-render-target='${target}']`), 
 	getSelectedColor: () => state.colors.find((c) => c.getName() === state.selectedColorName), 
 
@@ -24,7 +25,9 @@ const state = {
 		const index = document.querySelector(".step--active").dataset.stepIndex
 
 		return Number(index)
-	}
+	}, 
+
+	getStepControl: (action) => document.querySelectorAll(`.button--${action}`)
 }
 
 export default state 

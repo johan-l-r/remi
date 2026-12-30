@@ -85,10 +85,11 @@ const handleEvents = () => {
 
 	document.addEventListener("input", (event) => {
 		const { parent, group, size } = event.target.dataset
+		const { info } = event.target.dataset
+
+		if(info) state.batch[info] = event.target.value
 
 		if(group) {
-			document.querySelector("[data-render-target='table']").innerHTML = ""
-
 			const color = state.colors.find((color) => color.getName() === parent)
 			const sizeGroup = color.getMembers().find((g) => g.getName() === group)
 

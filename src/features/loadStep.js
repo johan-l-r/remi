@@ -13,15 +13,10 @@ const loadStep = () => {
 		}, 
 		{
 			render: () => {
-				const dataInputs = document.querySelectorAll("[data-info]")
-
-				dataInputs.forEach((input) => {
-					const label = input.getAttribute("data-info")
-					const value = input.value 
-
-					state[label] = value 
-					document.querySelector(`[data-render-target="${label}"]`).textContent = value 
-				})	
+				Object.entries(state.batch).forEach(([label, value]) => {
+					const output = document.querySelector(`[data-render-target="${label}"]`)
+					if(output) output.textContent = value 
+				})
 
 				state.getRenderTarget("table").innerHTML = ""
 
