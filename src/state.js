@@ -14,11 +14,10 @@ const state = {
 		new Size("xl"), 
 	], 
 
-	getForm: () => document.querySelector("form"), 
-	getRenderTarget: (target) => document.querySelector(`[data-render-target='${target}']`), 
-
 	selectedColorName: "",	
 
+	getForm: () => document.querySelector("form"), 
+	getRenderTarget: (target) => document.querySelector(`[data-render-target='${target}']`), 
 	getSelectedColor: () => state.colors.find((c) => c.getName() === state.selectedColorName), 
 
 	getCurrentStepIndex: () => {

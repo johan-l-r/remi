@@ -3,6 +3,7 @@ import { selectColor, renderSizeGroups } from "./selectColor.js"
 
 import getStepValidity from "./validateStep.js"
 import state from "../state.js"
+import loadStep from "./loadStep.js"	
 
 import addToList from "../utils/addToList.js"
 import renderList from "../utils/renderList.js"	
@@ -11,9 +12,9 @@ import removeFromList from "../utils/removeFromList.js"
 import listConfig from "../utils/listConfig.js"
 
 const handleEvents = () => {
-	const lists = state.getForm().querySelectorAll("[data-target-list]")
+	const lists = document.querySelectorAll("[data-target-list]")
 
-	state.getForm().addEventListener("keyup", (event) => {
+	document.addEventListener("keyup", (event) => {
 		let config = listConfig[event.target.dataset.targetList]
 
 		if(event.key === "Enter" && event.target.value.trim() !== "") {
@@ -39,30 +40,22 @@ const handleEvents = () => {
 		}
 	})
 
-	state.getForm().addEventListener("click", (event) => {
+	document.addEventListener("click", (event) => {
 		const delButton = event.target.closest(".button--del")
 
 		// form navigation 
 		if(event.target.classList.contains("button--prev")) 
 			goToPreviousStep()
-		if(event.target.classList.contains("button--next") && getStepValidity())	
+		if(event.target.classList.contains("button--next") && getStepValidity()) {
 			goToNextStep()
-
-		if(event.target.classList.contains("tab")) {
-			selectColor(event.target.dataset.value)
-			renderSizeGroups()
+			loadStep()
 		}
 
-		if(!delButton) 
-			return
-
-		let config = listConfig[delButton.dataset.targetList]
-
-		if(!config)
-			return 
-
-		// removing an item 
 		if(delButton) {
+			let config = listConfig[delButton.dataset.targetList]
+
+			if(!config) return 
+
 			removeFromList(
 				config.listName,
 				delButton.dataset.name
@@ -90,27 +83,16 @@ const handleEvents = () => {
 		}
 	})
 
-	state.getForm().addEventListener("input", (event) => {
+	document.addEventListener("input", (event) => {
 		const { parent, group, size } = event.target.dataset
 
-		let target = event.target.dataset.target
-
 		if(group) {
-			state.getForm().querySelector("[data-render-target='table']").innerHTML = ""
+			document.querySelector("[data-render-target='table']").innerHTML = ""
 
 			const color = state.colors.find((color) => color.getName() === parent)
 			const sizeGroup = color.getMembers().find((g) => g.getName() === group)
 
 			sizeGroup.setQuantity(size, Number(event.target.value) || 0)
-
-			state.colors.forEach((color) => {
-				color.renderTable()
-			})
-		}
-
-		if(target) {
-			state.getForm().querySelector(`[data-output="${target}"]`).innerHTML = event.target.value
-			state[target] = event.target.value
 		}
 	})
 

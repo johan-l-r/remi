@@ -20,7 +20,7 @@
 								placeholder="Nombre del cliente" 
 								id="client"
 								required
-								data-target="client"
+								data-info="client"
 							>
 						</div>
 
@@ -31,7 +31,7 @@
 								placeholder="Ej. Camisa manga larga" 
 								id="batch-name"
 								required
-								data-target="name"
+								data-info="name"
 							>
 						</div>
 					</div>
@@ -42,7 +42,7 @@
 							type="text" 
 							id="reference" 
 							required
-							data-target="reference"
+							data-info="reference"
 						>
 					</div>
 
@@ -109,15 +109,15 @@
 				<div class="step__field card">
 					<div class="flex justify-between border-light-gray border border-b-dashed">
 						<p>Cliente</p>
-						<p class="font-bold" data-output="client"></p>
+						<p class="font-bold" data-render-target="client"></p>
 					</div>
 					<div class="flex justify-between border-light-gray border border-b-dashed">
 						<p>Nombre del lote</p>
-						<p class="font-bold" data-output="name"></p>
+						<p class="font-bold" data-render-target="name"></p>
 					</div>
 					<div class="flex justify-between border-light-gray border border-b-dashed">
 						<p>Referencia</p>
-						<p class="font-bold" data-output="reference"></p>
+						<p class="font-bold" data-render-target="reference"></p>
 					</div>
 				</div>
 
