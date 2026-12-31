@@ -1,33 +1,27 @@
 import state from "../state.js"
 
-const loadStep = () => {
-	const renderFunctions = [
-		{
-			render: () => {
-				state.getRenderTarget("picker").innerHTML = ""
+const loadFunctions = {
+	1: () => {
+		state.getRenderTarget("picker").innerHTML = ""
 
-				state.colors.forEach((color) => {
-					color.renderPicker()
-				})
-			}
-		}, 
-		{
-			render: () => {
-				Object.entries(state.batch).forEach(([label, value]) => {
-					const output = document.querySelector(`[data-render-target="${label}"]`)
-					if(output) output.textContent = value 
-				})
+		state.colors.forEach((color) => {
+			color.renderPicker()
+		})
+	}, 
+	2: () => {
+		Object.entries(state.batch).forEach(([label, value]) => {
+			const output = document.querySelector(`[data-render-target="${label}"]`)
+			if(output) output.textContent = value 
+		})
 
-				state.getRenderTarget("table").innerHTML = ""
+		state.getRenderTarget("table").innerHTML = ""
 
-				state.colors.forEach((color) => {
-					color.renderTable()
-				})
-			}
-		}
-	]
-
-	renderFunctions[state.getCurrentStepIndex() - 1].render()
+		state.colors.forEach((color) => {
+			color.renderTable()
+		})
+	}
 }
+
+const loadStep = () => loadFunctions[state.getCurrentStepIndex()]?.()
 
 export default loadStep
